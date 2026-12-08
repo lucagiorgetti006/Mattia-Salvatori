@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mattia Salvatori — Se serve un uomo, lui c'è</title>
+  <meta name="description" content="Mattia Salvatori, nato a Vergiano il 27 ottobre 2007. Chef, rocker, DJ, rider, fioraio, mulettista, meccanico, meteorologo e opinionista. Se ti serve un uomo per un lavoro, lui c'è." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <nav class="nav">
+    <a href="#top" class="logo">Mattia <span>Salvatori</span></a>
+    <div class="nav-links">
+      <a href="#chi-sono">Chi è</a>
+      <a href="#lavori">Lavori</a>
+      <a href="negozio.html">Negozio</a>
+      <a href="#contatti">Contatti</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero" id="top">
+    <div class="hero-text">
+      <span class="eyebrow">Uomo per ogni lavoro · Dal 2007</span>
+      <h1>Mattia<em>Salvatori</em></h1>
+      <p class="tagline">Ti serve un uomo per un lavoro?<br />Lui c'è.</p>
+      <div class="hero-meta">
+        <div><small>Nato il</small><b>27 ottobre 2007</b></div>
+        <div><small>Luogo</small><b>Vergiano</b></div>
+        <div><small>Mestieri</small><b><span id="jobCount">9</span> e contando</b></div>
+      </div>
+      <div><a href="#lavori" class="btn solid">Scopri i lavori <span class="arr">→</span></a></div>
+    </div>
+    <div class="hero-photo">
+      <img src="elegante.png" alt="Mattia Salvatori in abito elegante che indica verso chi guarda" />
+      <div class="hero-badge"><div><b>GOAT</b>figlio<br />d'arte</div></div>
+    </div>
+    <div class="scroll-hint"><i></i>Scorri</div>
+  </header>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+
+  <!-- BIO -->
+  <section class="section" id="chi-sono">
+    <div class="wrap">
+      <div class="bio-grid">
+        <div class="reveal">
+          <span class="eyebrow">Chi è</span>
+          <h2 class="section-title">Un uomo.<br />Mille mestieri.<br /><em>Nessun no.</em></h2>
+        </div>
+        <div class="bio-text reveal">
+          <p class="lead dropcap">Mattia Salvatori nasce il 27 ottobre 2007 a Vergiano, e fin da subito è chiaro che non sarà un ragazzo come gli altri.</p>
+          <p>Figlio d'arte, cresce all'ombra di un padre dal nome che a Vergiano si pronuncia sottovoce: un <strong>uomo d'onore</strong>, rispettato e temuto, che le gang locali conoscono con un solo soprannome. Da lui Mattia eredita lo sguardo, il sangue freddo e una regola che non ha mai tradito: <strong>un lavoro, quando si accetta, si porta a termine.</strong></p>
+          <p>Da allora ha fatto di tutto. Ha cucinato, suonato, mixato, consegnato, composto bouquet, guidato muletti, smontato motori, presentato il meteo e commentato il calcio in diretta. Se c'è un lavoro da fare, non chiede quale. Chiede solo quando.</p>
+          <div class="goat-card">
+            <div class="g">🐐</div>
+            <div><small>Il padre, per le strade di Vergiano</small><b>«Il Capra GOAT»</b></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-row reveal">
+        <div><b id="statJobs">9</b><span>Mestieri svolti</span></div>
+        <div><b>2007</b><span>Anno di nascita</span></div>
+        <div><b>1</b><span>Padre leggendario</span></div>
+        <div><b>0</b><span>Lavori rifiutati</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LAVORI -->
+  <section class="section" id="lavori" style="padding-top: 40px;">
+    <div class="wrap">
+      <div class="jobs-head reveal">
+        <div>
+          <span class="eyebrow">Curriculum sul campo</span>
+          <h2 class="section-title">I lavori di <em>Mattia</em></h2>
+        </div>
+        <p>Ogni foto è un lavoro portato a termine. Clicca su uno qualsiasi per leggere la storia completa, i dettagli e i numeri.</p>
+      </div>
+      <div id="jobs"></div>
+    </div>
+  </section>
+
+  <!-- NEGOZIO (anteprima) -->
+  <section class="shop-teaser">
+    <div class="wrap shop-teaser-inner reveal">
+      <div>
+        <span class="eyebrow">Lo shop ufficiale</span>
+        <h2 class="section-title">Porta a casa<br />un pezzo di <em>leggenda</em></h2>
+        <p>Magliette, tazze, accendini, il tappetino per il mouse, l'autobiografia firmata e perfino la Raccomandazione del Capra GOAT.</p>
+        <a href="negozio.html" class="btn solid">Entra nel negozio <span class="arr">→</span></a>
+      </div>
+      <div class="teaser-imgs" id="teaser"></div>
+    </div>
+  </section>
+
+  <!-- CONTATTI -->
+  <section class="cta" id="contatti">
+    <span class="eyebrow">Contatti</span>
+    <h2>Ti serve un uomo<br />per un <em>lavoro?</em></h2>
+    <p>Qualunque cosa sia, Mattia c'è. Scrivigli o chiamalo: discreto, puntuale e con referenze di famiglia.</p>
+    <div class="btns">
+      <a class="btn solid" data-call href="#">Chiama Mattia <span class="arr">→</span></a>
+      <a class="btn wa" data-mail href="#"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg> Scrivigli su WhatsApp</a>
+    </div>
+  </section>
+
+  <footer>
+    <span>© <span data-year></span> Mattia Salvatori</span>
+    <span>Vergiano · Italia</span>
+  </footer>
+
+  <script src="jobs.js"></script>
+  <script src="bio.js"></script>
+  <script src="products.js"></script>
+  <script src="common.js"></script>
+  <script>
+    // Lavori
+    const list = document.getElementById("jobs");
+    list.innerHTML = JOBS.map((j, i) => `
+      <a class="job reveal" href="lavoro.html?id=${j.id}">
+        <div class="job-media">
+          <img src="${j.img}" alt="Mattia come ${j.titolo.toLowerCase()}" style="object-position:${j.pos}" loading="lazy" />
+          <span class="tag">${j.luogo}</span>
+        </div>
+        <div class="job-body">
+          <div class="job-num">${String(i + 1).padStart(2, "0")}</div>
+          <h3>${j.titolo}</h3>
+          <div class="where">${j.luogo}</div>
+          <p class="desc">${j.breve}</p>
+          <span class="more"><i>→</i> Approfondisci</span>
+        </div>
+      </a>`).join("");
+
+    // Marquee
+    const names = JOBS.map(j => `<span>${j.titolo}</span><span class="dot">✦</span>`).join("");
+    document.getElementById("marquee").innerHTML = names + names;
+
+    document.getElementById("jobCount").textContent = JOBS.length;
+    document.getElementById("statJobs").textContent = JOBS.length;
+
+    // anteprima negozio
+    document.getElementById("teaser").innerHTML = ["tshirt-goat", "autobiografia", "tazza-ritratto"]
+      .map(id => PRODUCTS.find(p => p.id === id))
+      .map(p => `<a href="negozio.html#p=${p.id}" class="teaser-card"><div class="p-media">${productImage(p)}</div><b>${p.nome}</b><span>${formatEuro(p.prezzo)}</span></a>`).join("");
+
+    observeReveals();
+    setupContacts();
+  </script>
+</body>
+</html>

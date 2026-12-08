@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lavoro — Mattia Salvatori</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <nav class="nav">
+    <a href="index.html" class="logo">Mattia <span>Salvatori</span></a>
+    <div class="nav-links">
+      <a href="index.html#chi-sono">Chi è</a>
+      <a href="index.html#lavori">Lavori</a>
+      <a href="negozio.html">Negozio</a>
+      <a href="index.html#contatti">Contatti</a>
+    </div>
+  </nav>
+
+  <main id="page"></main>
+
+  <!-- SCORRI TRA I LAVORI -->
+  <section class="section job-rail-sec">
+    <div class="wrap">
+      <div class="rail-head">
+        <div>
+          <span class="eyebrow">Scorri tra i lavori</span>
+          <h2 class="section-title">Tutti i <em>mestieri</em></h2>
+        </div>
+        <div class="rail-arrows">
+          <button type="button" id="railPrev" aria-label="Scorri indietro">←</button>
+          <button type="button" id="railNext" aria-label="Scorri avanti">→</button>
+        </div>
+      </div>
+    </div>
+    <div class="rail" id="rail"></div>
+  </section>
+
+  <section class="cta" id="jobCta"></section>
+
+  <footer>
+    <span>© <span data-year></span> Mattia Salvatori</span>
+    <span>Vergiano · Italia</span>
+  </footer>
+
+  <script src="jobs.js"></script>
+  <script src="bio.js"></script>
+  <script src="products.js"></script>
+  <script src="common.js"></script>
+  <script>
+    const pad = (n) => String(n).padStart(2, "0");
+    const page = document.getElementById("page");
+    const rail = document.getElementById("rail");
+    let idx = Math.max(0, JOBS.findIndex(j => j.id === new URLSearchParams(location.search).get("id")));
+
+    // striscia con tutti i lavori
+    rail.innerHTML = JOBS.map((j, i) => `
+      <a class="rail-card" href="lavoro.html?id=${j.id}" data-i="${i}">
+        <div class="rail-img"><img src="${j.img}" alt="" style="object-position:${j.pos}" loading="lazy" /></div>
+        <span class="rail-n">${pad(i + 1)}</span>
+        <b>${j.titolo}</b>
+        <small>${j.luogo}</small>
+      </a>`).join("");
+
+    rail.addEventListener("click", (e) => {
+      const a = e.target.closest(".rail-card"); if (!a) return;
+      e.preventDefault();
+      go(+a.dataset.i);
+    });
+    const railStep = () => rail.querySelector(".rail-card").offsetWidth + 20;
+    document.getElementById("railPrev").onclick = () => rail.scrollBy({ left: -railStep() * 2, behavior: "smooth" });
+    document.getElementById("railNext").onclick = () => rail.scrollBy({ left: railStep() * 2, behavior: "smooth" });
+
+    function render() {
+      const j = JOBS[idx];
+      const prev = JOBS[(idx - 1 + JOBS.length) % JOBS.length];
+      const next = JOBS[(idx + 1) % JOBS.length];
+      document.title = `${j.titolo} — Mattia Salvatori`;
+
+      page.innerHTML = `
+        <header class="d-hero">
+          <div class="d-hero-media">
+            <img src="${j.img}" alt="Mattia come ${j.titolo.toLowerCase()}" style="object-position:${j.pos}" />
+            <button class="hero-arrow left" data-go="-1" aria-label="Lavoro precedente: ${prev.titolo}">←</button>
+            <button class="hero-arrow right" data-go="1" aria-label="Lavoro successivo: ${next.titolo}">→</button>
+          </div>
+          <div class="d-hero-text">
+            <a href="index.html#lavori" class="back">← Tutti i lavori</a>
+            <span class="eyebrow">Lavoro ${pad(idx + 1)} / ${pad(JOBS.length)}</span>
+            <h1>${j.titolo}</h1>
+            <div class="where">${j.luogo}</div>
+            <p class="desc">${j.breve}</p>
+            <div class="dots">
+              ${JOBS.map((x, i) => `<button class="${i === idx ? "on" : ""}" data-to="${i}" aria-label="${x.titolo}" title="${x.titolo}"></button>`).join("")}
+            </div>
+            <div class="swipe-hint">Scorri con le frecce, con i tasti ← → o con il dito</div>
+          </div>
+        </header>
+
+        <section class="section">
+          <div class="wrap d-intro">
+            <div class="reveal">
+              <span class="eyebrow">La storia</span>
+              <h2 class="section-title">Dietro<br /><em>la foto</em></h2>
+            </div>
+            <p class="reveal dropcap">${j.intro}</p>
+          </div>
+        </section>
+
+        <div class="d-photo-full reveal">
+          <figure><img src="${j.img}" alt="Foto completa: Mattia come ${j.titolo.toLowerCase()}" /></figure>
+          <figcaption>${j.titolo} · ${j.luogo}</figcaption>
+        </div>
+
+        <section class="section">
+          <div class="wrap">
+            <div class="reveal">
+              <span class="eyebrow">Approfondimenti</span>
+              <h2 class="section-title">Il lavoro,<br /><em>nel dettaglio</em></h2>
+            </div>
+            <div class="deep">
+              ${j.approfondimenti.map((a, i) => `
+                <article class="reveal" style="transition-delay:${i * 120}ms">
+                  <span class="n">0${i + 1}</span>
+                  <h4>${a.t}</h4>
+                  <p>${a.d}</p>
+                </article>`).join("")}
+            </div>
+          </div>
+        </section>
+
+        <div class="d-stats">
+          ${j.stats.map(([v, l], i) => `<div class="reveal" style="transition-delay:${i * 120}ms"><b>${v}</b><span>${l}</span></div>`).join("")}
+        </div>
+
+        <section class="section">
+          <div class="wrap quote-block reveal">
+            <span class="eyebrow">Parola di Mattia</span>
+            <blockquote>${j.citazione}</blockquote>
+            <cite>— Mattia Salvatori</cite>
+            <div class="skills">${j.skills.map(s => `<span>${s}</span>`).join("")}</div>
+          </div>
+        </section>
+
+        <nav class="pager">
+          <a href="lavoro.html?id=${prev.id}" data-go="-1">
+            <div class="thumb"><img src="${prev.img}" alt="" style="object-position:${prev.pos}" /></div>
+            <div><small>← Lavoro precedente</small><b>${prev.titolo}</b></div>
+          </a>
+          <a href="lavoro.html?id=${next.id}" data-go="1">
+            <div><small>Lavoro successivo →</small><b>${next.titolo}</b></div>
+            <div class="thumb"><img src="${next.img}" alt="" style="object-position:${next.pos}" /></div>
+          </a>
+        </nav>`;
+
+      document.getElementById("jobCta").innerHTML = `
+        <span class="eyebrow">Ti serve anche a te?</span>
+        <h2>Un lavoro così?<br /><em>Lui c'è.</em></h2>
+        <p>Che sia ${j.titolo.toLowerCase()} o qualcosa di completamente diverso, Mattia è pronto.</p>
+        <div class="btns">
+          <a class="btn solid" data-call href="#">Chiama Mattia <span class="arr">→</span></a>
+          <a class="btn" href="negozio.html">Visita il negozio</a>
+        </div>`;
+
+      // evidenzia il lavoro corrente nella striscia e lo porta in vista
+      rail.querySelectorAll(".rail-card").forEach((c, i) => c.classList.toggle("current", i === idx));
+      const cur = rail.children[idx];
+      rail.scrollTo({ left: cur.offsetLeft - (rail.clientWidth - cur.offsetWidth) / 2, behavior: "smooth" });
+
+      observeReveals();
+      setupContacts();
+    }
+
+    function go(target, dir) {
+      const n = ((target % JOBS.length) + JOBS.length) % JOBS.length;
+      if (n === idx) { window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+      dir = dir || (n > idx ? 1 : -1);
+      page.classList.add(dir > 0 ? "leave-left" : "leave-right");
+      setTimeout(() => {
+        idx = n;
+        safeHistory("pushState");
+        window.scrollTo(0, 0);
+        render();
+        page.classList.remove("leave-left", "leave-right");
+        page.classList.add(dir > 0 ? "enter-right" : "enter-left");
+        requestAnimationFrame(() => requestAnimationFrame(() => page.classList.remove("enter-right", "enter-left")));
+      }, 280);
+    }
+
+    page.addEventListener("click", (e) => {
+      const g = e.target.closest("[data-go]");
+      if (g) { e.preventDefault(); go(idx + +g.dataset.go, +g.dataset.go); return; }
+      const t = e.target.closest("[data-to]");
+      if (t) go(+t.dataset.to);
+    });
+
+    // tastiera
+    document.addEventListener("keydown", (e) => {
+      if (document.querySelector(".bio-overlay.open") || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+      if (e.key === "ArrowRight") go(idx + 1, 1);
+      if (e.key === "ArrowLeft") go(idx - 1, -1);
+    });
+
+    // swipe col dito sulla foto principale
+    let sx = 0, sy = 0;
+    page.addEventListener("touchstart", (e) => {
+      if (!e.target.closest(".d-hero")) { sx = null; return; }
+      sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+    }, { passive: true });
+    page.addEventListener("touchend", (e) => {
+      if (sx === null) return;
+      const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) go(idx + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+    }, { passive: true });
+
+    window.addEventListener("popstate", () => {
+      const i = JOBS.findIndex(j => j.id === new URLSearchParams(location.search).get("id"));
+      idx = Math.max(0, i);
+      render();
+    });
+
+    // aggiorna l'indirizzo (alcuni browser lo bloccano sui file locali: in quel caso si ignora)
+    function safeHistory(fn) {
+      try { history[fn]({ idx }, "", `lavoro.html?id=${JOBS[idx].id}`); } catch (err) {}
+    }
+    safeHistory("replaceState");
+    render();
+  </script>
+</body>
+</html>

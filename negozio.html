@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Negozio — Mattia Salvatori</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <nav class="nav">
+    <a href="index.html" class="logo">Mattia <span>Salvatori</span></a>
+    <div class="nav-links">
+      <a href="index.html#chi-sono">Chi è</a>
+      <a href="index.html#lavori">Lavori</a>
+      <a href="negozio.html" class="current">Negozio</a>
+      <a href="index.html#contatti">Contatti</a>
+    </div>
+  </nav>
+
+  <!-- HERO NEGOZIO -->
+  <header class="shop-hero">
+    <div class="shop-hero-bg"><img src="Tre%20magliette%20con%20ritratti%20realistici.png" alt="" /></div>
+    <div class="wrap shop-hero-inner">
+      <span class="eyebrow">Lo shop ufficiale</span>
+      <h1>Indossa<br /><em>la leggenda.</em></h1>
+      <p>Magliette, tazze, accendini e pezzi da collezione con la faccia (e il cognome) più rispettati di Vergiano.</p>
+      <a href="#prodotti" class="btn solid">Scopri la collezione <span class="arr">→</span></a>
+    </div>
+  </header>
+
+  <div class="perks">
+    <div><span>🚚</span><b>Spedizione gratuita</b><small>sopra i 50 €</small></div>
+    <div><span>↩︎</span><b>Reso in 30 giorni</b><small>se il Capra GOAT è d'accordo</small></div>
+    <div><span>🔒</span><b>Pagamento sicuro</b><small>e molto discreto</small></div>
+    <div><span>✦</span><b>Merch ufficiale</b><small>approvato dalla famiglia</small></div>
+  </div>
+
+  <!-- PRODOTTI -->
+  <section class="section" id="prodotti">
+    <div class="wrap">
+      <div class="shop-head reveal">
+        <div>
+          <span class="eyebrow">La collezione</span>
+          <h2 class="section-title">Tutti i <em>prodotti</em></h2>
+        </div>
+        <div class="shop-tools">
+          <div class="chips" id="chips"></div>
+          <label class="sort">
+            <span>Ordina</span>
+            <select id="sort">
+              <option value="def">In evidenza</option>
+              <option value="asc">Prezzo crescente</option>
+              <option value="desc">Prezzo decrescente</option>
+              <option value="az">Nome A–Z</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div class="product-grid" id="grid"></div>
+    </div>
+  </section>
+
+  <!-- IN EVIDENZA -->
+  <section class="section" style="padding-top: 0;">
+    <div class="wrap">
+      <div class="featured reveal" id="featured"></div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <span class="eyebrow">Non trovi quello che cerchi?</span>
+    <h2>Forse ti serve<br /><em>lui</em>, non un prodotto.</h2>
+    <p>Mattia è disponibile per qualsiasi lavoro. Le referenze le fornisce la famiglia.</p>
+    <div class="btns">
+      <a class="btn solid" data-call href="#">Chiama Mattia <span class="arr">→</span></a>
+      <a class="btn" href="index.html#lavori">Vedi i lavori</a>
+    </div>
+  </section>
+
+  <footer>
+    <span>© <span data-year></span> Mattia Salvatori</span>
+    <span>Vergiano · Italia</span>
+  </footer>
+
+  <!-- SCHEDA PRODOTTO -->
+  <div class="pd" id="pd" role="dialog" aria-modal="true" aria-label="Dettaglio prodotto">
+    <div class="pd-backdrop" data-pd-close></div>
+    <button class="pd-nav prev" id="pdPrev" aria-label="Prodotto precedente">←</button>
+    <button class="pd-nav next" id="pdNext" aria-label="Prodotto successivo">→</button>
+    <div class="pd-box" id="pdBox" tabindex="-1"></div>
+  </div>
+
+  <script src="jobs.js"></script>
+  <script src="bio.js"></script>
+  <script src="products.js"></script>
+  <script src="common.js"></script>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const pad = (n) => String(n).padStart(2, "0");
+
+    /* ---------- In evidenza: la raccomandazione ---------- */
+    const f = PRODUCTS.find(p => p.id === "raccomandazione");
+    $("featured").innerHTML = `
+      <div class="featured-art"><span>🐐</span></div>
+      <div class="featured-body">
+        <span class="eyebrow">Prodotto esclusivo</span>
+        <h3>${f.nome}</h3>
+        <p>${f.desc}</p>
+        <ul>${f.dettagli.slice(0, 3).map(d => `<li>✓ ${d}</li>`).join("")}</ul>
+        <div class="featured-buy">
+          <div><b>1 miliardo di euro</b><small>${formatEuro(f.prezzo)}</small></div>
+          <button class="btn solid" data-open="${f.id}">Scopri di più <span class="arr">→</span></button>
+        </div>
+      </div>`;
+
+    /* ---------- Filtri e griglia ---------- */
+    const cats = ["Tutti", ...new Set(PRODUCTS.map(p => p.cat))];
+    let cat = "Tutti", sort = "def", visible = PRODUCTS;
+    const chips = $("chips");
+    chips.innerHTML = cats.map(c => `<button class="chip${c === cat ? " on" : ""}" data-cat="${c}">${c}</button>`).join("");
+    chips.addEventListener("click", e => {
+      const b = e.target.closest("[data-cat]"); if (!b) return;
+      cat = b.dataset.cat;
+      chips.querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x === b));
+      render();
+    });
+    $("sort").addEventListener("change", e => { sort = e.target.value; render(); });
+
+    function render() {
+      let list = PRODUCTS.filter(p => cat === "Tutti" || p.cat === cat);
+      if (sort === "asc") list = [...list].sort((a, b) => a.prezzo - b.prezzo);
+      if (sort === "desc") list = [...list].sort((a, b) => b.prezzo - a.prezzo);
+      if (sort === "az") list = [...list].sort((a, b) => a.nome.localeCompare(b.nome));
+      visible = list;
+      $("grid").innerHTML = list.map((p, i) => `
+        <article class="product reveal" data-open="${p.id}" style="transition-delay:${(i % 4) * 80}ms" tabindex="0" role="button" aria-label="Apri ${p.nome}">
+          <div class="p-media">
+            ${productImage(p)}
+            ${p.badge ? `<span class="p-badge">${p.badge}</span>` : ""}
+            <span class="p-quick">Vedi il prodotto</span>
+          </div>
+          <div class="p-body">
+            <small>${p.cat}</small>
+            <h3>${p.nome}</h3>
+            ${p.colori.length > 1 ? `<div class="p-swatches">${p.colori.map((c, k) => `<button class="sw${k === 0 ? " on" : ""}" style="--c:${c.hex}" data-sw="${p.id}" data-color="${c.nome}" title="${c.nome}" aria-label="${c.nome}"></button>`).join("")}<span>${p.colori.length} colori</span></div>` : `<div class="p-swatches"><span>${p.taglie ? "Taglie XS–XXL" : (p.colori[0] ? p.colori[0].nome : "Pezzo unico")}</span></div>`}
+            <div class="p-foot">
+              <b>${p.prezzo >= 1e9 ? "1 miliardo €" : formatEuro(p.prezzo)}</b>
+              <button class="p-add" data-quick="${p.id}" aria-label="Aggiungi ${p.nome} al carrello">+</button>
+            </div>
+          </div>
+        </article>`).join("");
+      observeReveals();
+    }
+    render();
+
+    $("grid").addEventListener("click", e => {
+      // pallino colore: cambia la foto della card
+      const sw = e.target.closest("[data-sw]");
+      if (sw) {
+        e.stopPropagation();
+        const p = PRODUCTS.find(x => x.id === sw.dataset.sw);
+        const card = sw.closest(".product");
+        card.querySelector(".p-media img").outerHTML = productImage(p, sw.dataset.color);
+        card.querySelectorAll(".sw").forEach(x => x.classList.toggle("on", x === sw));
+        card.dataset.color = sw.dataset.color;
+        return;
+      }
+      // "+" veloce: le magliette aprono la scheda per scegliere la taglia
+      const q = e.target.closest("[data-quick]");
+      if (q) {
+        e.stopPropagation();
+        const p = PRODUCTS.find(x => x.id === q.dataset.quick);
+        const color = q.closest(".product").dataset.color || (p.colori[0] && p.colori[0].nome) || "";
+        if (p.taglie) { openPd(p.id, color); showToast("<b>Scegli la taglia</b> e poi aggiungi al carrello"); return; }
+        Cart.add(p.id, 1, { colore: color });
+        showToast(`<b>Aggiunto al carrello</b> ${p.nome}`);
+        q.classList.add("added"); setTimeout(() => q.classList.remove("added"), 900);
+        return;
+      }
+      const card = e.target.closest("[data-open]");
+      if (card) openPd(card.dataset.open, card.dataset.color);
+    });
+    $("grid").addEventListener("keydown", e => {
+      if (e.key === "Enter" && e.target.matches(".product")) openPd(e.target.dataset.open, e.target.dataset.color);
+    });
+    document.addEventListener("click", e => {
+      const b = e.target.closest("#featured [data-open]");
+      if (b) { e.stopPropagation(); openPd(b.dataset.open); }
+    });
+
+    /* ---------- Scheda prodotto ---------- */
+    const pd = $("pd"), box = $("pdBox");
+    const st = { i: 0, colore: "", taglia: "", qty: 1, full: false };
+
+    function openPd(id, colore) {
+      // si scorre tra i prodotti visibili nella griglia (con filtri e ordinamento)
+      let i = visible.findIndex(p => p.id === id);
+      if (i < 0) { visible = PRODUCTS; i = PRODUCTS.findIndex(p => p.id === id); }
+      if (i < 0) return;
+      st.i = i; st.colore = colore || ""; st.taglia = ""; st.qty = 1; st.full = false;
+      renderPd();
+      pd.classList.add("open");
+      document.documentElement.classList.add("no-scroll");
+      setHash(id);
+      setTimeout(() => box.focus(), 50);
+    }
+    function closePd() {
+      pd.classList.remove("open");
+      document.documentElement.classList.remove("no-scroll");
+      setHash("");
+    }
+    function stepPd(d) {
+      box.classList.add(d > 0 ? "out-l" : "out-r");
+      setTimeout(() => {
+        st.i = (st.i + d + visible.length) % visible.length;
+        st.colore = ""; st.taglia = ""; st.qty = 1; st.full = false;
+        renderPd();
+        setHash(visible[st.i].id);
+        box.classList.remove("out-l", "out-r");
+        box.classList.add(d > 0 ? "in-r" : "in-l");
+        requestAnimationFrame(() => requestAnimationFrame(() => box.classList.remove("in-r", "in-l")));
+      }, 200);
+    }
+    function setHash(id) {
+      try { history.replaceState(null, "", id ? `#p=${id}` : location.pathname + location.search); } catch (e) {}
+    }
+
+    function renderPd() {
+      const p = visible[st.i];
+      const v = productView(p, st.colore);
+      if (v) st.colore = v.nome;
+      const many = p.colori.length > 1;
+      box.innerHTML = `
+        <button class="pd-close" data-pd-close aria-label="Chiudi">✕</button>
+        <div class="pd-gallery">
+          <div class="pd-main${st.full ? " full" : ""}">
+            ${st.full ? `<img src="${encodeURI(p.img)}" alt="${p.nome} – foto intera" />` : productImage(p, st.colore)}
+            ${p.badge ? `<span class="p-badge">${p.badge}</span>` : ""}
+          </div>
+          ${p.img ? `
+          <div class="pd-thumbs">
+            ${p.colori.map(c => `<button class="pd-thumb${!st.full && c.nome === st.colore ? " on" : ""}" data-color="${c.nome}" aria-label="${c.nome}">${productImage(p, c.nome)}</button>`).join("")}
+            <button class="pd-thumb whole${st.full ? " on" : ""}" data-full aria-label="Foto intera"><img src="${encodeURI(p.img)}" alt="" /><span>Foto intera</span></button>
+          </div>` : ""}
+        </div>
+        <div class="pd-info">
+          <div class="pd-meta"><span class="eyebrow">${p.cat}</span><span class="pd-count">${pad(st.i + 1)} / ${pad(visible.length)}</span></div>
+          <h2>${p.nome}</h2>
+          <div class="pd-price">${p.prezzo >= 1e9 ? `1 miliardo di euro <small>${formatEuro(p.prezzo)}</small>` : formatEuro(p.prezzo)}</div>
+          <p class="pd-desc">${p.desc}</p>
+
+          ${many ? `
+          <div class="pd-opt">
+            <div class="pd-label">Colore: <b>${st.colore}</b>${v && v.nota ? ` <small>· ${v.nota}</small>` : ""}</div>
+            <div class="pd-colors">
+              ${p.colori.map(c => `<button class="pd-color${c.nome === st.colore ? " on" : ""}" data-color="${c.nome}" style="--c:${c.hex}" aria-label="${c.nome}" title="${c.nome}"></button>`).join("")}
+            </div>
+          </div>` : ""}
+
+          ${p.taglie ? `
+          <div class="pd-opt" id="sizeOpt">
+            <div class="pd-label">Taglia: <b>${st.taglia || "scegli"}</b>
+              <details class="size-guide"><summary>Guida alle taglie</summary>
+                <table><tr><th></th>${TAGLIE.map(t => `<th>${t}</th>`).join("")}</tr>
+                <tr><td>Torace (cm)</td><td>88</td><td>94</td><td>100</td><td>106</td><td>112</td><td>118</td></tr>
+                <tr><td>Lunghezza (cm)</td><td>66</td><td>69</td><td>72</td><td>74</td><td>76</td><td>78</td></tr></table>
+              </details>
+            </div>
+            <div class="pd-sizes">${TAGLIE.map(t => `<button class="pd-size${t === st.taglia ? " on" : ""}" data-size="${t}">${t}</button>`).join("")}</div>
+          </div>` : ""}
+
+          <div class="pd-buy">
+            <div class="qty big">
+              <button data-q="-1" aria-label="Diminuisci">−</button>
+              <output>${st.qty}</output>
+              <button data-q="1" aria-label="Aumenta">+</button>
+            </div>
+            <button class="btn solid pd-add" data-add>Aggiungi al carrello · ${p.prezzo >= 1e9 ? "1 mld €" : formatEuro(p.prezzo * st.qty)}</button>
+          </div>
+
+          <ul class="pd-details">${p.dettagli.map(d => `<li>${d}</li>`).join("")}</ul>
+
+          <div class="pd-steps">
+            <button data-step="-1">← ${visible[(st.i - 1 + visible.length) % visible.length].nome}</button>
+            <button data-step="1">${visible[(st.i + 1) % visible.length].nome} →</button>
+          </div>
+        </div>`;
+    }
+
+    box.addEventListener("click", e => {
+      const t = e.target.closest("button"); if (!t) return;
+      if (t.hasAttribute("data-pd-close")) return closePd();
+      if (t.dataset.step) return stepPd(+t.dataset.step);
+      if (t.hasAttribute("data-full")) { st.full = true; return renderPd(); }
+      if (t.dataset.color) { st.colore = t.dataset.color; st.full = false; return renderPd(); }
+      if (t.dataset.size) { st.taglia = t.dataset.size; return renderPd(); }
+      if (t.dataset.q) { st.qty = Math.max(1, Math.min(99, st.qty + +t.dataset.q)); return renderPd(); }
+      if (t.hasAttribute("data-add")) {
+        const p = visible[st.i];
+        if (p.taglie && !st.taglia) {
+          const o = $("sizeOpt"); o.classList.remove("shake"); void o.offsetWidth; o.classList.add("shake");
+          showToast("<b>Scegli una taglia</b> prima di aggiungere");
+          return;
+        }
+        Cart.add(p.id, st.qty, { colore: p.colori.length ? st.colore : "", taglia: st.taglia });
+        showToast(`<b>Aggiunto al carrello</b> ${st.qty} × ${p.nome}${st.taglia ? " (" + st.taglia + ")" : ""}`);
+        t.classList.add("added"); t.textContent = "✓ Aggiunto";
+        setTimeout(renderPd, 1100);
+      }
+    });
+    pd.querySelector(".pd-backdrop").addEventListener("click", closePd);
+    $("pdPrev").addEventListener("click", () => stepPd(-1));
+    $("pdNext").addEventListener("click", () => stepPd(1));
+    document.addEventListener("keydown", e => {
+      if (!pd.classList.contains("open")) return;
+      if (e.key === "Escape") closePd();
+      if (e.key === "ArrowRight") stepPd(1);
+      if (e.key === "ArrowLeft") stepPd(-1);
+    });
+    // swipe col dito sulla foto
+    let sx = null, sy = 0;
+    box.addEventListener("touchstart", e => {
+      if (!e.target.closest(".pd-main")) { sx = null; return; }
+      sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+    }, { passive: true });
+    box.addEventListener("touchend", e => {
+      if (sx === null) return;
+      const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) stepPd(dx < 0 ? 1 : -1);
+    }, { passive: true });
+
+    // link diretto a un prodotto: negozio.html#p=tshirt-goat
+    const m = /#p=([\w-]+)/.exec(location.hash);
+    if (m) openPd(m[1]);
+
+    observeReveals();
+    setupContacts();
+  </script>
+</body>
+</html>

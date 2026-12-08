@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout — Mattia Salvatori</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="checkout-page">
+
+  <nav class="nav scrolled">
+    <a href="index.html" class="logo">Mattia <span>Salvatori</span></a>
+    <div class="nav-links">
+      <a href="index.html#lavori">Lavori</a>
+      <a href="negozio.html">Negozio</a>
+    </div>
+  </nav>
+
+  <main class="wrap checkout" id="checkout">
+    <a href="negozio.html" class="back co-back">← Torna al negozio</a>
+    <div class="co-title">
+      <span class="eyebrow">Checkout</span>
+      <h1>Completa <em>l'ordine</em></h1>
+      <ol class="steps"><li class="done">Carrello</li><li class="on">Dati e pagamento</li><li>Conferma</li></ol>
+    </div>
+
+    <div class="co-grid">
+      <form id="form" class="co-form" novalidate autocomplete="off">
+        <fieldset>
+          <legend><span>01</span> Dati di spedizione</legend>
+          <div class="row2">
+            <label class="field"><span>Nome</span><input name="nome" required autocomplete="off" /></label>
+            <label class="field"><span>Cognome</span><input name="cognome" required autocomplete="off" /></label>
+          </div>
+          <label class="field"><span>Paese</span>
+            <select name="paese" required>
+              <option value="Italia" selected>Italia</option>
+              <option>San Marino</option>
+              <option>Svizzera</option>
+              <option>Francia</option>
+              <option>Spagna</option>
+              <option>Germania</option>
+              <option>Regno Unito</option>
+              <option>Altro</option>
+            </select>
+          </label>
+          <div class="row3">
+            <label class="field"><span>Città</span><input name="citta" required autocomplete="off" /></label>
+            <label class="field"><span>Provincia</span><input name="provincia" required maxlength="30" autocomplete="off" /></label>
+            <label class="field"><span>CAP</span><input name="cap" required inputmode="numeric" pattern="[0-9A-Za-z \-]{4,10}" autocomplete="off" /></label>
+          </div>
+          <label class="field"><span>Indirizzo</span><input name="indirizzo" required placeholder="Via, numero civico" autocomplete="off" /></label>
+        </fieldset>
+
+        <fieldset>
+          <legend><span>02</span> Pagamento</legend>
+
+          <div class="card-preview" id="cardPreview">
+            <div class="cp-top"><span class="cp-chip"></span><span class="cp-brand" id="cpBrand">CARD</span></div>
+            <div class="cp-num" id="cpNum">•••• •••• •••• ••••</div>
+            <div class="cp-bottom">
+              <div><small>Intestatario</small><b id="cpName">NOME COGNOME</b></div>
+              <div><small>Scadenza</small><b id="cpExp">MM/AA</b></div>
+            </div>
+          </div>
+
+          <label class="field"><span>Intestatario della carta</span><input name="intestatario" required autocomplete="off" /></label>
+          <label class="field"><span>Numero della carta</span><input name="numero" required inputmode="numeric" placeholder="1234 5678 9012 3456" maxlength="23" autocomplete="off" /></label>
+          <div class="row2">
+            <label class="field"><span>Scadenza</span><input name="scadenza" required inputmode="numeric" placeholder="MM/AA" maxlength="5" autocomplete="off" /></label>
+            <label class="field"><span>CVV</span><input name="cvv" required inputmode="numeric" placeholder="123" maxlength="4" autocomplete="off" /></label>
+          </div>
+          <p class="co-note">🔒 Sito dimostrativo: nessun pagamento reale viene effettuato e i dati inseriti non vengono salvati né inviati da nessuna parte.</p>
+        </fieldset>
+
+        <button type="submit" class="btn solid co-submit" id="buyBtn">Acquista <span id="buyTotal"></span> <span class="arr">→</span></button>
+      </form>
+
+      <aside class="co-summary">
+        <h2>Il tuo ordine</h2>
+        <ul id="sumList"></ul>
+        <div class="sum-rows">
+          <div><span>Subtotale</span><b id="sumSub"></b></div>
+          <div><span>Spedizione</span><b id="sumShip"></b></div>
+          <div class="tot"><span>Totale</span><b id="sumTot"></b></div>
+        </div>
+        <p class="sum-note" id="sumNote"></p>
+      </aside>
+    </div>
+  </main>
+
+  <!-- CARRELLO VUOTO -->
+  <main class="wrap co-empty" id="empty" hidden>
+    <div>🛒</div>
+    <h1>Il carrello è <em>vuoto</em></h1>
+    <p>Aggiungi qualcosa dal negozio per procedere al checkout.</p>
+    <a href="negozio.html" class="btn solid">Vai al negozio <span class="arr">→</span></a>
+  </main>
+
+  <!-- GRAZIE -->
+  <div class="thanks" id="thanks" hidden>
+    <div class="thanks-photo"><img src="elegante.png" alt="Mattia Salvatori in abito elegante che ti indica" /></div>
+    <div class="thanks-text">
+      <span class="eyebrow">Ordine confermato</span>
+      <h1>Grazie per<br /><em>l'acquisto.</em></h1>
+      <p id="thanksMsg">Mattia ti ringrazia personalmente. Il tuo ordine è in preparazione.</p>
+      <div class="thanks-btns">
+        <a href="index.html" class="btn solid">Torna alla home <span class="arr">→</span></a>
+        <button type="button" class="btn" id="closeSite">Chiudi il sito ✕</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="jobs.js"></script>
+  <script src="bio.js"></script>
+  <script src="products.js"></script>
+  <script src="common.js"></script>
+  <script>
+    const SHIP_FREE = 50, SHIP = 4.9;
+    const $ = (id) => document.getElementById(id);
+    let done = false;
+
+    function renderSummary() {
+      if (done) return;
+      const items = Cart.items();
+      $("checkout").hidden = !items.length;
+      $("empty").hidden = !!items.length;
+      if (!items.length) return;
+      const sub = Cart.subtotal();
+      const ship = sub >= SHIP_FREE ? 0 : SHIP;
+      $("sumList").innerHTML = items.map(({ p, q, colore, taglia }) => `
+        <li>
+          <div class="mc-thumb">${productImage(p, colore)}<i>${q}</i></div>
+          <div><b>${p.nome}</b><small>${[colore, taglia && "Taglia " + taglia].filter(Boolean).join(" · ") || p.cat}</small></div>
+          <span>${formatEuro(p.prezzo * q)}</span>
+        </li>`).join("");
+      $("sumSub").textContent = formatEuro(sub);
+      $("sumShip").textContent = ship ? formatEuro(ship) : "Gratuita";
+      $("sumTot").textContent = formatEuro(sub + ship);
+      $("buyTotal").textContent = "· " + formatEuro(sub + ship);
+      $("sumNote").textContent = ship ? `Aggiungi ${formatEuro(SHIP_FREE - sub)} per la spedizione gratuita.` : "Hai diritto alla spedizione gratuita ✦";
+    }
+    renderSummary();
+    Cart.onChange(renderSummary);
+
+    // ---- formattazione campi carta + anteprima ----
+    const form = $("form");
+    const num = form.numero, exp = form.scadenza, cvv = form.cvv, holder = form.intestatario;
+    const digits = (s) => s.replace(/\D/g, "");
+
+    num.addEventListener("input", () => {
+      const d = digits(num.value).slice(0, 19);
+      num.value = d.replace(/(.{4})/g, "$1 ").trim();
+      $("cpNum").textContent = (d + "•".repeat(Math.max(0, 16 - d.length))).replace(/(.{4})/g, "$1 ").trim();
+      const brand = /^4/.test(d) ? "VISA" : /^(5[1-5]|2[2-7])/.test(d) ? "MASTERCARD" : /^3[47]/.test(d) ? "AMEX" : "CARD";
+      $("cpBrand").textContent = brand;
+    });
+    exp.addEventListener("input", () => {
+      let d = digits(exp.value).slice(0, 4);
+      if (d.length > 2) d = d.slice(0, 2) + "/" + d.slice(2);
+      exp.value = d;
+      $("cpExp").textContent = d || "MM/AA";
+    });
+    cvv.addEventListener("input", () => { cvv.value = digits(cvv.value).slice(0, 4); });
+    holder.addEventListener("input", () => { $("cpName").textContent = holder.value.toUpperCase() || "NOME COGNOME"; });
+    [form.nome, form.cognome].forEach((el) => el.addEventListener("input", () => {
+      if (!holder.dataset.touched) { holder.value = `${form.nome.value} ${form.cognome.value}`.trim(); holder.dispatchEvent(new Event("input")); }
+    }));
+    holder.addEventListener("keydown", () => (holder.dataset.touched = "1"));
+
+    // ---- validazione ----
+    function checkField(el) {
+      let ok = el.value.trim() !== "";
+      if (ok && el === num) ok = digits(el.value).length >= 13;
+      if (ok && el === cvv) ok = /^\d{3,4}$/.test(el.value);
+      if (ok && el === exp) {
+        const m = /^(\d{2})\/(\d{2})$/.exec(el.value);
+        if (!m || +m[1] < 1 || +m[1] > 12) ok = false;
+        else { const end = new Date(2000 + +m[2], +m[1], 1); ok = end > new Date(); }
+      }
+      if (ok && el.pattern) ok = new RegExp("^" + el.pattern + "$").test(el.value);
+      el.closest(".field").classList.toggle("bad", !ok);
+      return ok;
+    }
+    form.querySelectorAll("input, select").forEach((el) => el.addEventListener("blur", () => el.value && checkField(el)));
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const fields = [...form.querySelectorAll("input[required], select[required]")];
+      const bad = fields.filter((el) => !checkField(el));
+      if (bad.length) {
+        bad[0].focus();
+        showToast("<b>Controlla i campi evidenziati</b>");
+        return;
+      }
+      const nome = form.nome.value.trim();
+      const btn = $("buyBtn");
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span> Elaborazione…';
+      setTimeout(() => {
+        done = true;
+        form.reset();          // i dati non vengono conservati
+        Cart.clear();
+        $("thanksMsg").textContent = `${nome}, Mattia ti ringrazia personalmente. Il tuo ordine è in preparazione e arriverà presto — consegnato a mano, con discrezione.`;
+        $("thanks").hidden = false;
+        requestAnimationFrame(() => $("thanks").classList.add("show"));
+        document.documentElement.classList.add("no-scroll");
+      }, 1400);
+    });
+
+    // ---- chiudi il sito ----
+    $("closeSite").addEventListener("click", () => {
+      window.close();
+      // se il browser non permette di chiudere la scheda, svuota la pagina
+      setTimeout(() => location.replace("about:blank"), 250);
+    });
+
+    setupContacts();
+  </script>
+</body>
+</html>
